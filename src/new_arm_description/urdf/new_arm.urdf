@@ -1,0 +1,201 @@
+<?xml version="1.0"?>
+<robot name="new_arm">
+
+<!-- material color setting -->
+<material name="#ffffff">
+  <color rgba="1.000 1.000 1.000 1.0"/>
+</material>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0"/>
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0"/>
+    </inertial>
+  </link>
+
+  <joint name="base_link_to_c_1" type="revolute">
+    <origin xyz="0 0 0" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 0 1"/>
+    <parent link="base_link"/>
+    <child link="c_1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="0" velocity="0"/>
+  </joint>
+
+  <link name="c_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.000169"/>
+      <inertia ixx="0.000043" ixy="0.000000" ixz="0.000000" iyy="0.000021" iyz="0.000000" izz="0.000033"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_1.stl"/>
+      </geometry>
+      <material name="#ffffff"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_1.stl"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="c_1_to_c_2" type="revolute">
+    <origin xyz="0.0 -0.0465 0.04475" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 1 0"/>
+    <parent link="c_1"/>
+    <child link="c_2"/>
+    <limit lower="-3.14159" upper="3.14159" effort="0" velocity="0"/>
+  </joint>
+
+  <link name="c_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.000100"/>
+      <inertia ixx="0.000419" ixy="0.000000" ixz="0.000000" iyy="0.001843" iyz="0.000000" izz="0.002231"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_2.stl"/>
+      </geometry>
+      <material name="#ffffff"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_2.stl"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="c_2_to_c_3" type="revolute">
+    <origin xyz="0.34 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 1 0"/>
+    <parent link="c_2"/>
+    <child link="c_3"/>
+    <limit lower="-3.14159" upper="3.14159" effort="0" velocity="0"/>
+  </joint>
+
+  <link name="c_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.000411"/>
+      <inertia ixx="0.000263" ixy="0.000000" ixz="0.000101" iyy="0.003940" iyz="0.000000" izz="0.004133"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_3.stl"/>
+      </geometry>
+      <material name="#ffffff"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_3.stl"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="c_3_to_c_4" type="revolute">
+    <origin xyz="-0.36175 0.0465 0.00425" rpy="0.0 0.0 0.0"/>
+    <axis xyz="1 0 0"/>
+    <parent link="c_3"/>
+    <child link="c_4"/>
+    <limit lower="-3.14159" upper="3.14159" effort="0" velocity="0"/>
+  </joint>
+
+  <link name="c_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.000047"/>
+      <inertia ixx="0.000006" ixy="0.000000" ixz="-0.000000" iyy="0.000009" iyz="0.000000" izz="0.000010"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_4.stl"/>
+      </geometry>
+      <material name="#ffffff"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_4.stl"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="c_4_to_c_5" type="revolute">
+    <origin xyz="-0.0405 -0.019 0.0" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 1 0"/>
+    <parent link="c_4"/>
+    <child link="c_5"/>
+    <limit lower="-3.14159" upper="3.14159" effort="0" velocity="0"/>
+  </joint>
+
+  <link name="c_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.000019"/>
+      <inertia ixx="0.000005" ixy="-0.000000" ixz="0.000000" iyy="0.000003" iyz="0.000000" izz="0.000006"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_5.stl"/>
+      </geometry>
+      <material name="#ffffff"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_5.stl"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="c_5_to_c_hand" type="revolute">
+    <origin xyz="-0.028 0.019 0.0" rpy="0.0 0.0 0.0"/>
+    <axis xyz="1 0 0"/>
+    <parent link="c_5"/>
+    <child link="c_hand"/>
+    <limit lower="-3.14159" upper="3.14159" effort="0" velocity="0"/>
+  </joint>
+
+  <link name="c_hand">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.000482"/>
+      <inertia ixx="0.000269" ixy="0.000007" ixz="-0.000010" iyy="0.000647" iyz="0.000008" izz="0.000678"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_hand.stl"/>
+      </geometry>
+      <material name="#ffffff"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://new_arm_description/meshes/c_hand.stl"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="gripper_link"/>
+
+  <joint name="gripper_joint" type="revolute">
+    <parent link="c_hand"/>
+    <child link="gripper_link"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="0" velocity="0"/>
+  </joint>
+
+</robot>
