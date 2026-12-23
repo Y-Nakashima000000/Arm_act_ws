@@ -1,53 +1,55 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:macro name="new_arm_ros2_control" params="name initial_positions_file">
+  <xacro:macro name="new_arm_ros2_control" params="name initial_positions_file use_fake_hardware:=false">
     <xacro:property name="initial_positions"
                     value="${load_yaml(initial_positions_file)['initial_positions']}"/>
 
 
 
-    <!-- =========================
-         実機2: RS-485系 (U2D2 #2)
-         c_1_to_c_2 <- XM64 (ID1)
-         port: /dev/ttyUSB0
-         ========================= -->
     <ros2_control name="${name}_rs485" type="system" is_async="false">
       <hardware>
-        <plugin>dynamixel_hardware_interface/DynamixelHardware</plugin>
-        <param name="port_name">/dev/DXL1</param>
-        <param name="baud_rate">1000000</param>
+        <xacro:if value="${use_fake_hardware}">
+            <plugin>mock_components/GenericSystem</plugin>
+        </xacro:if>
 
-        <param name="dynamixel_model_folder">/param/dxl_model</param>
+        <xacro:unless value="${use_fake_hardware}">
+          <plugin>dynamixel_hardware_interface/DynamixelHardware</plugin>
 
-        <param name="disable_torque_at_init">true</param>
-        <param name="error_timeout_ms">1000</param>
+          <param name="port_name">/dev/DXL1</param>
+          <param name="baud_rate">1000000</param>
+
+          <param name="dynamixel_model_folder">/param/dxl_model</param>
+
+          <param name="disable_torque_at_init">true</param>
+          <param name="error_timeout_ms">1000</param>
         
-        <param name="number_of_joints">7</param>
-        <param name="number_of_transmissions">7</param>
+          <param name="number_of_joints">7</param>
+          <param name="number_of_transmissions">7</param>
         
-        <param name="joint_to_transmission_matrix">2.5, 0, 0, 0, 0, 0, 0,
-                                                   0, 1, 0, 0, 0, 0, 0,
-                                                   0, 0, 1, 0, 0, 0, 0,
-                                                   0, 0, 0, 1, 0, 0, 0,
-                                                   0, 0, 0, 0, 1, 0, 0,
-                                                   0, 0, 0, 0, 0, 1, 0,
-                                                   0, 0, 0, 0, 0, 0, 1</param>
+          <param name="joint_to_transmission_matrix">2.5, 0, 0, 0, 0, 0, 0,
+                                                     0, 1, 0, 0, 0, 0, 0,
+                                                     0, 0, 1, 0, 0, 0, 0,
+                                                     0, 0, 0, 1, 0, 0, 0,
+                                                     0, 0, 0, 0, 1, 0, 0,
+                                                     0, 0, 0, 0, 0, 1, 0,
+                                                     0, 0, 0, 0, 0, 0, 1</param>
                                                    
-        <param name="transmission_to_joint_matrix">0.4, 0, 0, 0, 0, 0, 0,
-                                                   0, 1, 0, 0, 0, 0, 0,
-                                                   0, 0, 1, 0, 0, 0, 0,
-                                                   0, 0, 0, 1, 0, 0, 0,
-                                                   0, 0, 0, 0, 1, 0, 0,
-                                                   0, 0, 0, 0, 0, 1, 0,
-                                                   0, 0, 0, 0, 0, 0, 1</param>
+          <param name="transmission_to_joint_matrix">0.4, 0, 0, 0, 0, 0, 0,
+                                                     0, 1, 0, 0, 0, 0, 0,
+                                                     0, 0, 1, 0, 0, 0, 0,
+                                                     0, 0, 0, 1, 0, 0, 0,
+                                                     0, 0, 0, 0, 1, 0, 0,
+                                                     0, 0, 0, 0, 0, 1, 0,
+                                                     0, 0, 0, 0, 0, 0, 1</param>
         
-        <param name="dynamixel_state_pub_msg_name">dynamixel_hardware_interface/dxl_state</param>
-        <param name="get_dynamixel_data_srv_name">dynamixel_hardware_interface/get_dxl_data</param>
-        <param name="set_dynamixel_data_srv_name">dynamixel_hardware_interface/set_dxl_data</param>
-        <param name="reboot_dxl_srv_name">dynamixel_hardware_interface/reboot_dxl</param>
-        <param name="set_dxl_torque_srv_name">dynamixel_hardware_interface/set_dxl_torque</param>
+          <param name="dynamixel_state_pub_msg_name">dynamixel_hardware_interface/dxl_state</param>
+          <param name="get_dynamixel_data_srv_name">dynamixel_hardware_interface/get_dxl_data</param>
+          <param name="set_dynamixel_data_srv_name">dynamixel_hardware_interface/set_dxl_data</param>
+          <param name="reboot_dxl_srv_name">dynamixel_hardware_interface/reboot_dxl</param>
+          <param name="set_dxl_torque_srv_name">dynamixel_hardware_interface/set_dxl_torque</param>
 
-      </hardware>
+          </xacro:unless>
+        </hardware>
       
       <joint name="base_link_to_c_1">
         <command_interface name="position"/>        
@@ -55,65 +57,74 @@
         <state_interface name="velocity"/>
       </joint>
       
+      <xacro:unless value="${use_fake_hardware}">
+        <gpio name="dxl1">
+          <param name="type">dxl</param>
+          <param name="ID">0</param>
+          <command_interface name="Goal Position"/>
+          <state_interface name="Present Position"/>
+          <state_interface name="Present Velocity"/>
+          <state_interface name="Present Current"/>
+          <state_interface name="Present Input Voltage"/>
+          <param name="Drive Mode">1</param>
+          <param name="Position P Gain">1000</param>
+          <param name="Position I Gain">1000</param>
+          <param name="Position D Gain">900</param>
+          <param name="Return Delay Time">0</param>
+        </gpio>
+      </xacro:unless>
 
-      <gpio name="dxl1">
-        <param name="type">dxl</param>
-        <param name="ID">0</param>
-        <command_interface name="Goal Position"/>
-        <state_interface name="Present Position"/>
-        <state_interface name="Present Velocity"/>
-        <state_interface name="Present Current"/>
-        <state_interface name="Present Input Voltage"/>
-        <param name="Drive Mode">1</param>
-        <param name="Position P Gain">1000</param>
-        <param name="Position I Gain">1000</param>
-        <param name="Position D Gain">900</param>
-        <param name="Return Delay Time">0</param>
-      </gpio>
-      
       <joint name="c_1_to_c_2">
         <command_interface name="position"/>        
         <state_interface name="position"/>
+          <xacro:if value="${use_fake_hardware}">
+            <param name="initial_value">
+              ${initial_positions['base_link_to_c_1']}
+            </param>
+          </xacro:if>
+        </state_interface>
         <state_interface name="velocity"/>
       </joint>
       
+      <xacro:unless value="${use_fake_hardware}">
+        <gpio name="dxl2">
+          <param name="type">dxl</param>
+          <param name="ID">1</param>
+          <command_interface name="Goal Position"/>
+          <state_interface name="Present Position"/>
+          <state_interface name="Present Velocity"/>
+          <state_interface name="Present Current"/>
+          <state_interface name="Present Input Voltage"/>
+          <param name="Drive Mode">0</param>
+          <param name="Position P Gain">1800</param>
+          <param name="Position I Gain">2000</param> 
+          <param name="Position D Gain">1000</param>
+          <param name="Return Delay Time">0</param>
+        </gpio>
+      </xacro:unless>
 
-      <gpio name="dxl2">
-        <param name="type">dxl</param>
-        <param name="ID">1</param>
-        <command_interface name="Goal Position"/>
-        <state_interface name="Present Position"/>
-        <state_interface name="Present Velocity"/>
-        <state_interface name="Present Current"/>
-        <state_interface name="Present Input Voltage"/>
-        <param name="Drive Mode">0</param>
-        <param name="Position P Gain">1800</param>
-        <param name="Position I Gain">2000</param> 
-        <param name="Position D Gain">1000</param>
-        <param name="Return Delay Time">0</param>
-      </gpio>
-      
       <joint name="c_2_to_c_3">
         <command_interface name="position"/>   
         <state_interface name="position"/>
         <state_interface name="velocity"/>
       </joint>
       
-
-      <gpio name="dxl3">
-        <param name="type">dxl</param>
-        <param name="ID">3</param>
-        <command_interface name="Goal Position"/>
-        <state_interface name="Present Position"/>
-        <state_interface name="Present Velocity"/>
-        <state_interface name="Present Current"/>
-        <state_interface name="Present Input Voltage"/>
-        <param name="Drive Mode">0</param>
-        <param name="Position P Gain">2000</param>
-        <param name="Position I Gain">2300</param> 
-        <param name="Position D Gain">1800</param>      
-        <param name="Return Delay Time">0</param>
-      </gpio>
+      <xacro:unless value="${use_fake_hardware}">
+        <gpio name="dxl3">
+          <param name="type">dxl</param>
+          <param name="ID">3</param>
+          <command_interface name="Goal Position"/>
+          <state_interface name="Present Position"/>
+          <state_interface name="Present Velocity"/>
+          <state_interface name="Present Current"/>
+          <state_interface name="Present Input Voltage"/>
+          <param name="Drive Mode">0</param>
+          <param name="Position P Gain">2000</param>
+          <param name="Position I Gain">2300</param> 
+          <param name="Position D Gain">1800</param>      
+          <param name="Return Delay Time">0</param>
+        </gpio>
+      </xacro:unless>
       
       <joint name="c_3_to_c_4">
         <command_interface name="position"/>        
@@ -121,46 +132,46 @@
         <state_interface name="velocity"/>
       </joint>
       
+      <xacro:unless value="${use_fake_hardware}">
+        <gpio name="dxl4">
+          <param name="type">dxl</param>
+          <param name="ID">5</param>
+          <command_interface name="Goal Position"/>
+          <state_interface name="Present Position"/>
+          <state_interface name="Present Velocity"/>
+          <state_interface name="Present Current"/>
+          <state_interface name="Present Input Voltage"/>
+          <param name="Drive Mode">1</param>
+          <param name="Position P Gain">800</param>
+          <param name="Position I Gain">800</param>
+          <param name="Position D Gain">900</param>
+          <param name="Return Delay Time">0</param>
+        </gpio>
+      </xacro:unless>
 
-      <gpio name="dxl4">
-        <param name="type">dxl</param>
-        <param name="ID">5</param>
-        <command_interface name="Goal Position"/>
-        <state_interface name="Present Position"/>
-        <state_interface name="Present Velocity"/>
-        <state_interface name="Present Current"/>
-        <state_interface name="Present Input Voltage"/>
-        <param name="Drive Mode">1</param>
-        <param name="Position P Gain">800</param>
-        <param name="Position I Gain">800</param>
-        <param name="Position D Gain">900</param>
-        <param name="Return Delay Time">0</param>
-        
-      </gpio>
-      
       <joint name="c_4_to_c_5">
         <command_interface name="position"/>        
         <state_interface name="position"/>
         <state_interface name="velocity"/>
       </joint>
       
-
-      <gpio name="dxl5">
-        <param name="type">dxl</param>
-        <param name="ID">6</param>
-        <command_interface name="Goal Position"/>
-        <state_interface name="Present Position"/>
-        <state_interface name="Present Velocity"/>
-        <state_interface name="Present Current"/>
-        <state_interface name="Present Input Voltage"/>
-        <param name="Drive Mode">1</param>
+      <xacro:unless value="${use_fake_hardware}">
+        <gpio name="dxl5">
+          <param name="type">dxl</param>
+          <param name="ID">6</param>
+          <command_interface name="Goal Position"/>
+          <state_interface name="Present Position"/>
+          <state_interface name="Present Velocity"/>
+          <state_interface name="Present Current"/>
+          <state_interface name="Present Input Voltage"/>
+          <param name="Drive Mode">1</param>
         
-        <param name="Position P Gain">800</param>
-        <param name="Position I Gain">1500</param>
-        <param name="Position D Gain">1000</param>
-        <param name="Return Delay Time">0</param>
-        
-      </gpio>
+          <param name="Position P Gain">800</param>
+          <param name="Position I Gain">1500</param>
+          <param name="Position D Gain">1000</param>
+          <param name="Return Delay Time">0</param> 
+        </gpio>
+      </xacro:unless>
       
       <joint name="c_5_to_c_hand">
         <command_interface name="position"/>        
@@ -168,23 +179,23 @@
         <state_interface name="velocity"/>
       </joint>
       
-
-      <gpio name="dxl6">
-        <param name="type">dxl</param>
-        <param name="ID">7</param>
-        <command_interface name="Goal Position"/>
-        <state_interface name="Present Position"/>
-        <state_interface name="Present Velocity"/>
-        <state_interface name="Present Current"/>
-        <state_interface name="Present Input Voltage"/>
-        <param name="Drive Mode">1</param>
+      <xacro:unless value="${use_fake_hardware}">
+        <gpio name="dxl6">
+          <param name="type">dxl</param>
+          <param name="ID">7</param>
+          <command_interface name="Goal Position"/>
+          <state_interface name="Present Position"/>
+          <state_interface name="Present Velocity"/>
+          <state_interface name="Present Current"/>
+          <state_interface name="Present Input Voltage"/>
+          <param name="Drive Mode">1</param>
         
-        <param name="Position P Gain">800</param>
-        <param name="Position I Gain">1500</param>
-        <param name="Position D Gain">1000</param>
-        <param name="Return Delay Time">0</param>
-        
-      </gpio>
+          <param name="Position P Gain">800</param>
+          <param name="Position I Gain">1500</param>
+          <param name="Position D Gain">1000</param>
+          <param name="Return Delay Time">0</param>
+        </gpio>
+      </xacro:unless>
       
       <joint name="gripper_joint">	
         <command_interface name="position"/>        
@@ -192,19 +203,21 @@
         <state_interface name="velocity"/>
       </joint>
       
-      <gpio name="dxl7">
-        <param name="type">dxl</param>
-        <param name="ID">8</param>
-        <param name="Operating Mode">5</param>
-        <param name="Drive Mode">0</param>
-        <param name="Goal Current">152</param>
-        <command_interface name="Goal Position"/>
-        <state_interface name="Present Position"/>
-        <state_interface name="Present Velocity"/>
-        <state_interface name="Present Current"/>
-        <state_interface name="Present Input Voltage"/>
-        <param name="Return Delay Time">0</param>
-      </gpio>
+      <xacro:unless value="${use_fake_hardware}">
+        <gpio name="dxl7">
+          <param name="type">dxl</param>
+          <param name="ID">8</param>
+          <param name="Operating Mode">5</param>
+          <param name="Drive Mode">0</param>
+          <param name="Goal Current">152</param>
+          <command_interface name="Goal Position"/>
+          <state_interface name="Present Position"/>
+          <state_interface name="Present Velocity"/>
+          <state_interface name="Present Current"/>
+          <state_interface name="Present Input Voltage"/>
+          <param name="Return Delay Time">0</param>
+        </gpio>
+      </xacro:unless>
       
     </ros2_control>
 
