@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="new_arm">
     <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+    <xacro:arg name="use_fake_hardware" default="false"/>
 
     <!-- Import new_arm urdf file -->
     <xacro:include filename="$(find new_arm_description)/urdf/new_arm.urdf" />
@@ -10,5 +11,9 @@
 
 
     <xacro:new_arm_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    <xacro:new_arm_ros2_control
+        name="new_arm"
+        use_fake_hardware="$(arg use_fake_hardware)"
+    />
 
 </robot>
