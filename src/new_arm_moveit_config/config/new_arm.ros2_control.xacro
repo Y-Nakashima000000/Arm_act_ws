@@ -54,6 +54,13 @@
       <joint name="base_link_to_c_1">
         <command_interface name="position"/>        
         <state_interface name="position"/>
+        <state_interface name="Present Position"/>
+          <xacro:if value="${use_fake_hardware}">
+            <param name="initial_value">
+              ${initial_positions['base_link_to_c_1']}
+            </param>
+          </xacro:if>
+        </state_interface>
         <state_interface name="velocity"/>
       </joint>
       
@@ -79,7 +86,7 @@
         <state_interface name="position"/>
           <xacro:if value="${use_fake_hardware}">
             <param name="initial_value">
-              ${initial_positions['base_link_to_c_1']}
+              ${initial_positions['c_1_to_c_2']}
             </param>
           </xacro:if>
         </state_interface>
@@ -106,6 +113,13 @@
       <joint name="c_2_to_c_3">
         <command_interface name="position"/>   
         <state_interface name="position"/>
+        <state_interface name="Present Position"/>
+          <xacro:if value="${use_fake_hardware}">
+            <param name="initial_value">
+              ${initial_positions['c_2_to_c_3']}
+            </param>
+          </xacro:if>
+        </state_interface>
         <state_interface name="velocity"/>
       </joint>
       
@@ -129,6 +143,13 @@
       <joint name="c_3_to_c_4">
         <command_interface name="position"/>        
         <state_interface name="position"/>
+        <state_interface name="Present Position"/>
+          <xacro:if value="${use_fake_hardware}">
+            <param name="initial_value">
+              ${initial_positions['c_3_to_c_4']}
+            </param>
+          </xacro:if>
+        </state_interface>
         <state_interface name="velocity"/>
       </joint>
       
@@ -152,6 +173,13 @@
       <joint name="c_4_to_c_5">
         <command_interface name="position"/>        
         <state_interface name="position"/>
+        <state_interface name="Present Position"/>
+          <xacro:if value="${use_fake_hardware}">
+            <param name="initial_value">
+              ${initial_positions['c_4_to_c_5']}
+            </param>
+          </xacro:if>
+        </state_interface>
         <state_interface name="velocity"/>
       </joint>
       
@@ -176,6 +204,13 @@
       <joint name="c_5_to_c_hand">
         <command_interface name="position"/>        
         <state_interface name="position"/>
+        <state_interface name="Present Position"/>
+          <xacro:if value="${use_fake_hardware}">
+            <param name="initial_value">
+              ${initial_positions['c_5_to_c_hand']}
+            </param>
+          </xacro:if>
+        </state_interface>
         <state_interface name="velocity"/>
       </joint>
       
@@ -200,6 +235,13 @@
       <joint name="gripper_joint">	
         <command_interface name="position"/>        
         <state_interface name="position"/>
+        <state_interface name="Present Position"/>
+          <xacro:if value="${use_fake_hardware}">
+            <param name="initial_value">
+              ${initial_positions['base_link_to_c_1']}
+            </param>
+          </xacro:if>
+        </state_interface>
         <state_interface name="velocity"/>
       </joint>
       
