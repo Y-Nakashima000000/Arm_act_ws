@@ -238,7 +238,7 @@
         <state_interface name="Present Position"/>
           <xacro:if value="${use_fake_hardware}">
             <param name="initial_value">
-              ${initial_positions['base_link_to_c_1']}
+              ${initial_positions['gripper_joint']}
             </param>
           </xacro:if>
         </state_interface>
